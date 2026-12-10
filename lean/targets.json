@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-172649-3F9D-MichelODonnchaBasuNoNonRealSpectralAngles",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For a finite directed graph $G=(V,E)$, let $\\mathcal A(G)$ be its family of compatible real matrices. Following Definition 2.1, let $\\Theta(G)$ consist of the angles $\\theta\\in(0,\\pi)$ for which some $A\\in\\mathcal A(G)$ has $e^{i\\theta}$ as a complex eigenvalue. Prove the exact graph-theoretic criterion $\\Theta(G)=\\varnothing$ if and only if $G$ has no directed simple cycle of length at least two. Equivalently, every strongly connected component must consist of a single vertex.",
+          "title": "Directed graphs with no attainable non-real spectral angles",
+          "value": "Classifies the graphs for which every compatible real matrix has only real eigenvalues, using the presence of directed cycles on distinct vertices."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 是有限有向图，$\\mathcal A(G)$ 是与 $G$ 相容的实矩阵族。依照定义 2.1，$\\Theta(G)$ 收录所有能由某个 $A\\in\\mathcal A(G)$ 以复特征值 $e^{i\\theta}$ 实现的角 $\\theta\\in(0,\\pi)$。证明 $\\Theta(G)=\\varnothing$ 当且仅当 $G$ 没有长度至少为二的有向简单环。等价地，每个强连通分量都只有一个顶点。",
+          "title": "没有可达非实谱角的有向图判据",
+          "value": "用是否存在由至少两个不同顶点构成的有向环，判定哪些图的每个相容实矩阵都只有实特征值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonas Michel",
+          "Fearghal O’Donncha",
+          "Biswajit Basu"
+        ],
+        "locator": "arXiv:2612.12926v1, §2.1, the empty-angle case following Definition 2.1. The criterion follows from Propositions 2.2, 2.4 and 4.1.",
+        "path": "README.md",
+        "prior_credit": "Michel, O’Donncha and Basu explicitly single out the empty-angle case. Their Proposition 2.4 yields emptiness for singleton strongly connected components. Proposition 4.1 realizes an upper-half-plane angle on every directed cycle of length at least two, and the zero extensions in Propositions 2.2 and 2.4 carry that realization to the full graph.",
+        "revision": "5a06206b66432827e10456b158277b7932087c9b",
+        "sha256": "ad48fca769f51b26f6c0014ab65535e54830518c059a1e82c981449da70eddca"
+      },
+      "state": "preparing",
+      "target_digest": "8fe83ce2ab56e55f602ea5174e4684b3b483a2047c256ff6c4a25da89f62a8f1"
+    }
+  }
 }
