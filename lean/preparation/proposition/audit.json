@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N = 1 is included and N = 0 is excluded by the manuscript and the Lean antecedent.",
+      "clause": "graph-domain",
+      "conclusion": "The final equivalence is asserted for every graph on those vertices after imposing positive order.",
+      "definitions": "The elements of Fin N are in bijection with the manuscript vertices labelled from 1 through N.",
+      "dependencies": "The source graph convention appears at S2.SS1.p1.1 and S2.SS1.p1.2. Lean uses Mathlib finite types.",
+      "hypotheses": "The antecedent 0 < N enforces positive order, and the arc relation may take any value on the diagonal.",
+      "nonvacuity": "There is a vertex at N = 1, and both an absent and a present self-loop give instances of the target.",
+      "quantifiers": "Every positive natural number N and every binary relation on Fin N are quantified universally.",
+      "scope_and_credit": "The positive-order domain includes disconnected and non-strongly-connected graphs under the authors’ Section 2.1 convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same implication applies to diagonal pairs. A present loop allows a free diagonal value and an absent loop forces zero.",
+      "clause": "matrix-compatibility",
+      "conclusion": "The permitted family consists exactly of the real matrices whose nonzero entries occur at permitted arcs.",
+      "definitions": "The source arc j to i permits the matrix entry in row i and column j. Lean writes this as A dst src for arc src dst.",
+      "dependencies": "The matrix-family display at S2.Ex5 and the following paragraph specify permitted support, including proper support.",
+      "hypotheses": "The implication forces zero at missing arcs and leaves entries on present arcs free to take any real value.",
+      "nonvacuity": "The all-zero matrix belongs to every compatible family, and both positive and negative real weights are admissible on a present arc.",
+      "quantifiers": "A witness for an angle is an existentially quantified real matrix. Its compatibility is checked at every ordered vertex pair.",
+      "scope_and_credit": "This is the authors’ permissive-support convention in Section 2.1. It permits precisely the zeroing required in the written proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval excludes angles zero and pi and the unit complex exponential excludes a zero eigenvalue.",
+      "clause": "angle-attainability",
+      "conclusion": "Membership means that the unit-modulus complex eigenvalue at the given angle occurs in some compatible real matrix.",
+      "definitions": "The complex spectrum of the entrywise scalar extension of A expresses its complex eigenvalues. Complex.exp at i times theta expresses the source phase.",
+      "dependencies": "The definition matches the display at S2.Thmtheorem1. The preceding discussion in S2.SS1.p2.2 uses complex conjugation of the spectrum of a real matrix.",
+      "hypotheses": "Strict inequalities enforce 0 < theta < pi, and the witness must satisfy the real matrix support condition.",
+      "nonvacuity": "A directed two-cycle with cycle product -1 gives the angle pi/2, so the angle membership predicate can hold.",
+      "quantifiers": "Set membership is tested separately for each real angle, with an existential matrix witness inside the definition.",
+      "scope_and_credit": "Michel, O’Donncha and Basu use an individually chosen witness for each attainable angle in Definition 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scaling factor is positive, and every non-real eigenvalue already has strictly positive modulus.",
+      "clause": "modulus-normalization",
+      "conclusion": "Scaling a compatible witness and its eigenvalue by the same positive factor preserves attainability at the same angle.",
+      "definitions": "The unit value is the complex exponential at i times theta. Multiplication by a positive real scalar changes the modulus while preserving phase.",
+      "dependencies": "The argument in S2.SS1.p3.1 and S2.Ex7 uses scalar multiplication of a matrix and its eigenvalues.",
+      "hypotheses": "The compatible family is closed under positive scaling because missing entries are constrained to zero and permitted weights are arbitrary real numbers.",
+      "nonvacuity": "The unit-radius cycle witness can be multiplied by any prescribed positive radius and continues to satisfy the entry constraints.",
+      "quantifiers": "Each angle can be tested at radius one. The manuscript’s scaling statement allows any separately prescribed positive radius.",
+      "scope_and_credit": "The normalization belongs to Definition 2.1 and concerns a single angle witness. Joint modulus constraints form a separate question in Section 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness includes a directed two-cycle for k = 0 and excludes a length-one loop through its length and injectivity requirements.",
+      "clause": "simple-directed-cycle",
+      "conclusion": "Negating the existence of this witness is exactly the absence of a directed simple cycle of the required length.",
+      "definitions": "An injective enumeration of Fin (k + 2) makes the vertices distinct, and the successor taken modulo k + 2 closes the directed list.",
+      "dependencies": "The witness uses Mathlib finite types and injectivity. Proposition 4.1 applies to the simple cycle kept by assigning zero to other permitted entries.",
+      "hypotheses": "The arc is checked in the forward direction from each listed vertex to its successor, and the length is at least two.",
+      "nonvacuity": "Two distinct vertices with opposite arcs supply a witness. At order one, no injective list of length at least two exists.",
+      "quantifiers": "The cycle witness existentially chooses k and the vertex list, then universally checks the arc at each index.",
+      "scope_and_credit": "The simple-cycle predicate is the frozen formulation of the graph criterion obtained from Propositions 2.4 and 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A loop alone contributes only a real eigenvalue. At length two, pi/2 is strictly inside the allowed interval.",
+      "clause": "emptiness-criterion",
+      "conclusion": "Singleton components yield emptiness by Proposition 2.4. Any simple cycle of length k at least two contributes pi/k via Proposition 4.1 and zero extension.",
+      "definitions": "The left side compares a set of real angles with the empty set. The right side negates the existence of an injectively listed directed cycle.",
+      "dependencies": "Proposition 2.4 gives the union and the block extension. Proposition 4.1 gives the cycle witness and Proposition 2.2 applies after extension to a common vertex set.",
+      "hypotheses": "The cycle witness can be extended by zero because all permitted arc weights, including extra arcs and diagonal entries, may vanish.",
+      "nonvacuity": "The condition holds for a single vertex and fails for two vertices with opposite arcs, matching the presence or absence of a non-real spectral angle.",
+      "quantifiers": "For every graph of positive order the theorem asserts both implications between emptiness and absence of the specified cycle.",
+      "scope_and_credit": "The authors single out the empty case in Section 2.1. The exact frozen equivalence is the consequence of their written propositions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton is a strongly connected component even if it has no self-loop, by reflexivity of reachability.",
+      "clause": "singleton-components",
+      "conclusion": "Each directed simple cycle of length at least two is contained in a nonsingleton strongly connected component, giving the converse graph implication.",
+      "definitions": "A component with distinct mutually reachable vertices contains an arc between distinct vertices followed by a shortest return path. This yields a simple directed cycle of length at least two.",
+      "dependencies": "The equivalence uses directed reachability and the cycle witness in the target. Proposition 2.4 has the component statement used in the spectral argument.",
+      "hypotheses": "The graph is finite and directed. A self-loop preserves a singleton component and cannot supply the required distinct vertices.",
+      "nonvacuity": "A graph consisting of one vertex realizes the singleton-component condition, while two opposite arcs create a nonsingleton component.",
+      "quantifiers": "Every strongly connected component is considered, including isolated vertices and singleton components with loops.",
+      "scope_and_credit": "The manuscript’s final equivalent phrasing is recorded by Lean through absence of the specified cycle, using the component reduction of the paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "87d3101cbe0352eae1a3c7a58b7723aa48b5213ab7363fd61135e029be315dda",
+  "repository": "lean4human/L4H-20261210-172649-3F9D-MichelODonnchaBasuNoNonRealSpectralAngles",
+  "reviewer_operation": "site-review-mpUQYHfCQcuT79GQulfglArzZzyrbjBOOfIdjQY4bBM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I matched the complete frozen statement and assumptions to the original graph and matrix conventions in Section 2.1, Definition 2.1, and the displayed empty-angle case. The target quantifies over every positive-order graph, uses the prescribed entry rule, and tests each angle at unit radius. Its biconditional covers the entire subquestion. The singleton formulation is equivalent by directed reachability. Proposition 2.4 proves emptiness for those components, while Proposition 4.1 supplies a non-real cycle eigenvalue preserved by zero extension and Proposition 2.2.",
+  "source_digest": "ad48fca769f51b26f6c0014ab65535e54830518c059a1e82c981449da70eddca",
+  "target_id": "proposition"
+}

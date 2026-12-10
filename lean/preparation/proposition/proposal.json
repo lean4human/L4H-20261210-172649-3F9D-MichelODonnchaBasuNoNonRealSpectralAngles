@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The vertex set is $V=\\{1,\\ldots,N\\}$ with $N\\ge1$. Self-loops are allowed.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (N : ℕ) (arc : Fin N → Fin N → Prop), 0 < N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An arc $j\\to i$ permits $A_{ij}$ to be any real number, including zero and either sign. A missing arc forces $A_{ij}=0$, also on the diagonal. The matrix support may be a proper subset of $E$. Edge weights have no magnitude bounds.",
+      "id": "matrix-compatibility",
+      "lean_fragment": "∃ A : Matrix (Fin N) (Fin N) ℝ,\n      (∀ src dst, ¬ arc src dst → A dst src = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Following Definition 2.1, let $\\Theta(G)$ consist of the angles $\\theta\\in(0,\\pi)$ for which some $A\\in\\mathcal A(G)$ has $e^{i\\theta}$ as a complex eigenvalue.",
+      "id": "angle-attainability",
+      "lean_fragment": "{θ | 0 < θ ∧ θ < Real.pi ∧\n    ∃ A : Matrix (Fin N) (Fin N) ℝ,\n      (∀ src dst, ¬ arc src dst → A dst src = 0) ∧\n      Complex.exp ((θ : ℂ) * Complex.I) ∈ spectrum ℂ (A.map (fun x => (x : ℂ)))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The angle lies in the open upper half-plane and the unit modulus is a normalization. Positive scaling within $\\mathcal A(G)$ shows that the same angles are attainable at every prescribed positive modulus.",
+      "id": "modulus-normalization",
+      "lean_fragment": "Complex.exp ((θ : ℂ) * Complex.I) ∈ spectrum ℂ (A.map (fun x => (x : ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$G$ has no directed simple cycle of length at least two.",
+      "id": "simple-directed-cycle",
+      "lean_fragment": "∃ (k : ℕ) (vertex : Fin (k + 2) → Fin N),\n    Function.Injective vertex ∧\n      ∀ i : Fin (k + 2),\n        arc (vertex i) (vertex ⟨(i.val + 1) % (k + 2), Nat.mod_lt _ (Nat.succ_pos (k + 1))⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the exact graph-theoretic criterion $\\Theta(G)=\\varnothing$ if and only if $G$ has no directed simple cycle of length at least two.",
+      "id": "emptiness-criterion",
+      "lean_fragment": "MichelNoAngle.attainableAngles arc = ∅ ↔ ¬ MichelNoAngle.hasCycleOfLengthAtLeastTwo arc",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, every strongly connected component must consist of a single vertex.",
+      "id": "singleton-components",
+      "lean_fragment": "¬ MichelNoAngle.hasCycleOfLengthAtLeastTwo arc",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5a06206b66432827e10456b158277b7932087c9b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition gives an exact criterion for every positive-order graph, using the absence of a directed simple cycle on two or more vertices. This is equivalent to every strongly connected component being a singleton.",
+      "credit": "Jonas Michel, Fearghal O’Donncha and Biswajit Basu posed the question in arXiv:2612.12926v1. Their Propositions 2.2, 2.4 and 4.1 supply the written criterion and its two directions.",
+      "motivation": "The empty-angle case asks which directed graph patterns force every compatible real matrix to have wholly real spectrum. It is one of the two cases singled out in Section 2.1.",
+      "statement": "For a finite directed graph $G=(V,E)$, let $\\mathcal A(G)$ be its family of compatible real matrices. Following Definition 2.1, let $\\Theta(G)$ consist of the angles $\\theta\\in(0,\\pi)$ for which some $A\\in\\mathcal A(G)$ has $e^{i\\theta}$ as a complex eigenvalue. Prove the exact graph-theoretic criterion $\\Theta(G)=\\varnothing$ if and only if $G$ has no directed simple cycle of length at least two. Equivalently, every strongly connected component must consist of a single vertex.",
+      "title": "Directed graphs with no attainable non-real spectral angles"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题以长度至少为二的有向简单环是否存在给出任意正阶有向图的充要判据，这也等价于所有强连通分量均为单点。",
+      "credit": "Jonas Michel、Fearghal O’Donncha 和 Biswajit Basu 在 arXiv:2612.12926v1 提出该子问。原文命题 2.2、2.4 与 4.1 给出判据两向的书面依据。",
+      "motivation": "论文第 2.1 节单列可达谱角集为空的情形，要求判定哪些有向图的每个相容实矩阵均只有实特征值。",
+      "statement": "设 $G=(V,E)$ 是有限有向图，$\\mathcal A(G)$ 是与 $G$ 相容的实矩阵族。依照定义 2.1，$\\Theta(G)$ 收录所有能由某个 $A\\in\\mathcal A(G)$ 以复特征值 $e^{i\\theta}$ 实现的角 $\\theta\\in(0,\\pi)$。证明 $\\Theta(G)=\\varnothing$ 当且仅当 $G$ 没有长度至少为二的有向简单环。等价地，每个强连通分量都只有一个顶点。",
+      "title": "没有可达非实谱角的有向图判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-172649-3F9D-MichelODonnchaBasuNoNonRealSpectralAngles",
+  "review_scope": {
+    "boundary_cases": "The graph may have a single vertex or self-loops, and a two-vertex directed cycle is included. The definition uses strict bounds on the angle and a positive normalized modulus.",
+    "correspondence": {
+      "conclusion": "The attainable set is empty if and only if the graph has no directed simple cycle on two or more vertices. The singleton strongly connected component formulation expresses the same absence of a cycle.",
+      "correspondence": "Fin N relabels the N source vertices, and the quantified relation records every ordered pair of vertices. The entry constraint, complex spectrum, and modular successor cycle test implement the three mathematical predicates in the manuscript.",
+      "definitions": "The source uses an arc from the column vertex to the row vertex and an arbitrary real matrix supported within the graph. Definition 2.1 tests the unit complex exponential in its complex spectrum at each angle in the open interval.",
+      "hypotheses": "The theorem ranges over all finite graphs of positive order. Diagonal entries obey the same arc rule as off-diagonal entries, and every permitted entry may vanish or take an arbitrary signed real value.",
+      "reviewer": "site-review-mpUQYHfCQcuT79GQulfglArzZzyrbjBOOfIdjQY4bBM",
+      "scope": "The authors explicitly identify the empty-set subquestion. The proof uses only the permissive-support matrix family and applies to every positive-order graph, including graphs with loops or multiple components.",
+      "source_statement": "The empty-angle case is displayed in Section 2.1 of arXiv:2612.12926v1 at S2.Ex9 and explained at S2.SS1.p4.2. The frozen README asks for the necessary and sufficient criterion supplied by Propositions 2.2, 2.4 and 4.1."
+    },
+    "dependencies": "The written result uses Definition 2.1, Propositions 2.2 and 2.4 for monotonicity and component decompositions, and Proposition 4.1 for the cycle spectrum. The target imports Mathlib for finite indices, matrices, complex exponentials and spectra.",
+    "domains": "N is a positive natural number, vertices form Fin N, arcs are a binary relation on that type, entries are real, eigenvalues are complex, and the angle is real.",
+    "nonvacuity": "The zero matrix is compatible for every graph. A singleton with or without a self-loop has an empty angle set, and a two-vertex directed cycle admits the angle pi/2.",
+    "preparer": "site-publication-5a06206b66432827e10456b158277b7932087c9b",
+    "reviewer": "site-review-mpUQYHfCQcuT79GQulfglArzZzyrbjBOOfIdjQY4bBM",
+    "source_sha256": "ad48fca769f51b26f6c0014ab65535e54830518c059a1e82c981449da70eddca",
+    "target_digest": "8fe83ce2ab56e55f602ea5174e4684b3b483a2047c256ff6c4a25da89f62a8f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonas Michel",
+      "Fearghal O’Donncha",
+      "Biswajit Basu"
+    ],
+    "locator": "arXiv:2612.12926v1, §2.1, the empty-angle case following Definition 2.1. The criterion follows from Propositions 2.2, 2.4 and 4.1.",
+    "path": "README.md",
+    "prior_credit": "Michel, O’Donncha and Basu explicitly single out the empty-angle case. Their Proposition 2.4 yields emptiness for singleton strongly connected components. Proposition 4.1 realizes an upper-half-plane angle on every directed cycle of length at least two, and the zero extensions in Propositions 2.2 and 2.4 carry that realization to the full graph.",
+    "revision": "5a06206b66432827e10456b158277b7932087c9b",
+    "sha256": "ad48fca769f51b26f6c0014ab65535e54830518c059a1e82c981449da70eddca"
+  },
+  "source_digest": "ad48fca769f51b26f6c0014ab65535e54830518c059a1e82c981449da70eddca",
+  "sources": {
+    "README.md": {
+      "sha256": "ad48fca769f51b26f6c0014ab65535e54830518c059a1e82c981449da70eddca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Definition 2.1 for real matrices whose support is contained in the prescribed arcs. -/\ndef MichelNoAngle.attainableAngles {N : ℕ} (arc : Fin N → Fin N → Prop) : Set ℝ :=\n  {θ | 0 < θ ∧ θ < Real.pi ∧\n    ∃ A : Matrix (Fin N) (Fin N) ℝ,\n      (∀ src dst, ¬ arc src dst → A dst src = 0) ∧\n      Complex.exp ((θ : ℂ) * Complex.I) ∈ spectrum ℂ (A.map (fun x => (x : ℂ)))}\n\n/-- The witness lists the distinct vertices of a directed cycle of length at least two. -/\ndef MichelNoAngle.hasCycleOfLengthAtLeastTwo {N : ℕ} (arc : Fin N → Fin N → Prop) : Prop :=\n  ∃ (k : ℕ) (vertex : Fin (k + 2) → Fin N),\n    Function.Injective vertex ∧\n      ∀ i : Fin (k + 2),\n        arc (vertex i) (vertex ⟨(i.val + 1) % (k + 2), Nat.mod_lt _ (Nat.succ_pos (k + 1))⟩)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (arc : Fin N → Fin N → Prop), 0 < N →\n    (MichelNoAngle.attainableAngles arc = ∅ ↔ ¬ MichelNoAngle.hasCycleOfLengthAtLeastTwo arc)\n",
+    "state": "preparing",
+    "target_digest": "8fe83ce2ab56e55f602ea5174e4684b3b483a2047c256ff6c4a25da89f62a8f1"
+  },
+  "target_id": "proposition"
+}

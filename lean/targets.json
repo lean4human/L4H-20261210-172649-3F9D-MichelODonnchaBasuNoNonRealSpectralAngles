@@ -24,6 +24,30 @@
           "value": "用是否存在由至少两个不同顶点构成的有向环，判定哪些图的每个相容实矩阵都只有实特征值。"
         }
       },
+      "review": {
+        "boundary_cases": "The graph may have a single vertex or self-loops, and a two-vertex directed cycle is included. The definition uses strict bounds on the angle and a positive normalized modulus.",
+        "correspondence": {
+          "conclusion": "The attainable set is empty if and only if the graph has no directed simple cycle on two or more vertices. The singleton strongly connected component formulation expresses the same absence of a cycle.",
+          "correspondence": "Fin N relabels the N source vertices, and the quantified relation records every ordered pair of vertices. The entry constraint, complex spectrum, and modular successor cycle test implement the three mathematical predicates in the manuscript.",
+          "definitions": "The source uses an arc from the column vertex to the row vertex and an arbitrary real matrix supported within the graph. Definition 2.1 tests the unit complex exponential in its complex spectrum at each angle in the open interval.",
+          "hypotheses": "The theorem ranges over all finite graphs of positive order. Diagonal entries obey the same arc rule as off-diagonal entries, and every permitted entry may vanish or take an arbitrary signed real value.",
+          "reviewer": "site-review-mpUQYHfCQcuT79GQulfglArzZzyrbjBOOfIdjQY4bBM",
+          "scope": "The authors explicitly identify the empty-set subquestion. The proof uses only the permissive-support matrix family and applies to every positive-order graph, including graphs with loops or multiple components.",
+          "source_statement": "The empty-angle case is displayed in Section 2.1 of arXiv:2612.12926v1 at S2.Ex9 and explained at S2.SS1.p4.2. The frozen README asks for the necessary and sufficient criterion supplied by Propositions 2.2, 2.4 and 4.1."
+        },
+        "dependencies": "The written result uses Definition 2.1, Propositions 2.2 and 2.4 for monotonicity and component decompositions, and Proposition 4.1 for the cycle spectrum. The target imports Mathlib for finite indices, matrices, complex exponentials and spectra.",
+        "domains": "N is a positive natural number, vertices form Fin N, arcs are a binary relation on that type, entries are real, eigenvalues are complex, and the angle is real.",
+        "evidence": {
+          "audit_sha256": "59c8caaa999e61669e03b75dfea75b0935e5be8f0ba9963417fd918c2312747f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "87d3101cbe0352eae1a3c7a58b7723aa48b5213ab7363fd61135e029be315dda"
+        },
+        "nonvacuity": "The zero matrix is compatible for every graph. A singleton with or without a self-loop has an empty angle set, and a two-vertex directed cycle admits the angle pi/2.",
+        "preparer": "site-publication-5a06206b66432827e10456b158277b7932087c9b",
+        "reviewer": "site-review-mpUQYHfCQcuT79GQulfglArzZzyrbjBOOfIdjQY4bBM",
+        "source_sha256": "ad48fca769f51b26f6c0014ab65535e54830518c059a1e82c981449da70eddca",
+        "target_digest": "8fe83ce2ab56e55f602ea5174e4684b3b483a2047c256ff6c4a25da89f62a8f1"
+      },
       "source": {
         "authors": [
           "Jonas Michel",
@@ -36,7 +60,7 @@
         "revision": "5a06206b66432827e10456b158277b7932087c9b",
         "sha256": "ad48fca769f51b26f6c0014ab65535e54830518c059a1e82c981449da70eddca"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8fe83ce2ab56e55f602ea5174e4684b3b483a2047c256ff6c4a25da89f62a8f1"
     }
   }
